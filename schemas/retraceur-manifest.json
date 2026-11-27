@@ -22,7 +22,8 @@
 			"type": "string",
 			"enum": [
 				"plugin",
-				"block"
+				"block",
+				"theme"
 			]
 		},
 		"requires": {
