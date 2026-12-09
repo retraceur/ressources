@@ -39,11 +39,20 @@
 					"type": "string"
 				},
 				"dependencies": {
-					"description": "Other Retraceur resources (plugins or blocks) this resource depends on. Each dependency is resolved from its GitHub repository.",
+					"description": "Other Retraceur resources (plugins, blocks or themes) this resource depends on. Each dependency is resolved from its GitHub repository. In the manifest of a theme, a dependency of type `theme` is its parent theme: at most one is allowed and its repository must provide the theme referenced by the `Template` header. A dependency of type `theme` is not valid in the manifest of a plugin or a block.",
 					"type": "array",
 					"items": {
 						"type": "object",
 						"properties": {
+							"type": {
+								"description": "The type of the dependency.",
+								"type": "string",
+								"enum": [
+									"plugin",
+									"block",
+									"theme"
+								]
+							},
 							"repo": {
 								"description": "The GitHub repository full name of the dependency, formatted as `owner/repo`.",
 								"type": "string",
@@ -56,6 +65,7 @@
 							}
 						},
 						"required": [
+							"type",
 							"repo"
 						],
 						"additionalProperties": false
@@ -94,5 +104,35 @@
 		"type",
 		"requires"
 	],
+	"if": {
+		"properties": {
+			"type": {
+				"const": "theme"
+			}
+		},
+		"required": [
+			"type"
+		]
+	},
+	"else": {
+		"properties": {
+			"requires": {
+				"properties": {
+					"dependencies": {
+						"items": {
+							"properties": {
+								"type": {
+									"enum": [
+										"plugin",
+										"block"
+									]
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	},
 	"additionalProperties": false
 }
